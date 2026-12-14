@@ -1,1 +1,62 @@
-
+[
+  {
+    "id": "slope",
+    "name": "Slope",
+    "cat": "arcade",
+    "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/slope/index.html"
+  },
+  {
+    "id": "retro-bowl",
+    "name": "Retro Bowl",
+    "cat": "sports",
+    "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/retro-bowl/index.html"
+  },
+  {
+    "id": "run3",
+    "name": "Run 3",
+    "cat": "platformer",
+    "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/run3/index.html"
+  },
+  {
+    "id": "geometry-dash",
+    "name": "Geometry Dash",
+    "cat": "rhythm",
+    "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/geometry-dash/index.html"
+  },
+  {
+    "id": "2048",
+    "name": "2048",
+    "cat": "puzzle",
+    "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/2048/index.html"
+  },
+  {
+    "id": "cookie-clicker",
+    "name": "Cookie Clicker",
+    "cat": "idle",
+    "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/cookie-clicker/index.html"
+  },
+  {
+    "id": "flappy-bird",
+    "name": "Flappy Bird",
+    "cat": "arcade",
+    "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/flappy-bird/index.html"
+  },
+  {
+    "id": "tetris",
+    "name": "Tetris",
+    "cat": "puzzle",
+    "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/tetris/index.html"
+  },
+  {
+    "id": "snake",
+    "name": "Snake",
+    "cat": "arcade",
+    "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/snake/index.html"
+  },
+  {
+    "id": "pacman",
+    "name": "Pac-Man",
+    "cat": "arcade",
+    "url": "https://cdn.jsdelivr.net/gh/gn-math/assets@main/pacman/index.html"
+  }
+]
