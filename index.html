@@ -65,7 +65,7 @@ const catsEl = document.getElementById("cats");
 let activeCat = "";
 
 function render(list) {
-  grid.innerHTML = list.map(g => {
+  grid.innerHTML = list.map(function(g) {
     return '<div class="card" onclick="location.href=\'' + g.url + '\'">' +
       '<div class="thumb">' + g.name[0] + '</div>' +
       '<div class="meta">' +
@@ -76,35 +76,46 @@ function render(list) {
 }
 
 function filter() {
-  const search = q.value.toLowerCase().trim();
-  let list = GAMES;
-  if (activeCat) list = list.filter(g => g.cat === activeCat);
-  if (search) list = list.filter(g => g.name.toLowerCase().includes(search) || g.id.includes(search));
+  var search = q.value.toLowerCase().trim();
+  var list = GAMES;
+  if (activeCat) list = list.filter(function(g) { return g.cat === activeCat; });
+  if (search) list = list.filter(function(g) {
+    return g.name.toLowerCase().includes(search) || g.id.includes(search);
+  });
   render(list);
   document.getElementById("sectionTitle").textContent =
     search ? 'Results for "' + search + '"' : (activeCat || "Featured Zones");
 }
 
-const cats = [...new Set(GAMES.map(g => g.cat))].sort();
+var cats = [];
+GAMES.forEach(function(g) {
+  if (cats.indexOf(g.cat) === -1) cats.push(g.cat);
+});
+cats.sort();
 catsEl.innerHTML = '<button class="active" data-cat="">All</button>' +
-  cats.map(c => '<button data-cat="' + c + '">' + c + '</button>').join("");
-catsEl.querySelectorAll("button").forEach(b => {
-  b.onclick = () => {
-    catsEl.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+  cats.map(function(c) {
+    return '<button data-cat="' + c + '">' + c + '</button>';
+  }).join("");
+
+catsEl.querySelectorAll("button").forEach(function(b) {
+  b.onclick = function() {
+    catsEl.querySelectorAll("button").forEach(function(x) {
+      x.classList.remove("active");
+    });
     b.classList.add("active");
-    activeCat = b.dataset.cat;
+    activeCat = b.getAttribute("data-cat");
     filter();
   };
 });
 q.addEventListener("input", filter);
 
-document.getElementById("goProxy").onclick = () => {
-  let u = document.getElementById("proxyUrl").value.trim();
+document.getElementById("goProxy").onclick = function() {
+  var u = document.getElementById("proxyUrl").value.trim();
   if (!u) return;
   if (!/^https?:\/\//i.test(u)) u = "https://" + u;
   location.href = "https://your-proxy-backend.example/proxy/" + encodeURIComponent(u);
 };
-document.getElementById("proxyUrl").addEventListener("keydown", e => {
+document.getElementById("proxyUrl").addEventListener("keydown", function(e) {
   if (e.key === "Enter") document.getElementById("goProxy").click();
 });
 
