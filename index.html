@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gnmath · school</title>
+<style>
+  :root{--bg:#0d0f14;--card:#161b22;--accent:#3b82f6;--text:#e6edf3;--muted:#8b949e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  header{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;background:#010409;border-bottom:1px solid #21262d;position:sticky;top:0;z-index:10}
+  .logo{font-weight:700;font-size:1.25rem}.logo span{color:var(--accent)}
+  .search{flex:1;max-width:420px}
+  .search input{width:100%;padding:.55rem .9rem;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:var(--text)}
+  nav{display:flex;gap:.5rem;flex-wrap:wrap}
+  nav button{background:transparent;border:1px solid #30363d;color:var(--muted);padding:.4rem .8rem;border-radius:6px;cursor:pointer;font-size:.85rem}
+  nav button.active,nav button:hover{border-color:var(--accent);color:var(--text)}
+  main{padding:1.5rem;max-width:1200px;margin:0 auto}
+  h2{font-size:1.1rem;margin-bottom:1rem;color:var(--muted);font-weight:500}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+  .card{background:var(--card);border:1px solid #21262d;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#1f2937,#111827);display:flex;align-items:center;justify-content:center;font-size:2rem}
+  .card .meta{padding:.7rem}
+  .card .name{font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .cat{font-size:.75rem;color:var(--muted);margin-top:.15rem}
+  .proxy-bar{display:flex;gap:.5rem;margin-bottom:1.5rem;padding:1rem;background:var(--card);border-radius:10px;border:1px solid #21262d}
+  .proxy-bar input{flex:1;padding:.55rem .9rem;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:var(--text)}
+  .proxy-bar button{padding:.55rem 1.1rem;border-radius:8px;border:none;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+  footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">gn<span>math</span></div>
+  <div class="search"><input id="q" type="search" placeholder="Search zones..." autocomplete="off"></div>
+  <nav id="cats"></nav>
+</header>
+<main>
+  <div class="proxy-bar">
+    <input id="proxyUrl" type="url" placeholder="https://example.com">
+    <button id="goProxy">Proxy</button>
+  </div>
+  <h2 id="sectionTitle">Featured Zones</h2>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>jsdelivr · gnmath game lib</footer>
+<script>
+const GAMES = [
+  {id:"slope",name:"Slope",cat:"arcade",url:"https://cdn.jsdelivr.net/gh/gn-math/assets@main/slope/index.html"},
+  {id:"retro-bowl",name:"Retro Bowl",cat:"sports",url:"https://cdn.jsdelivr.net/gh/gn-math/assets@main/retro-bowl/index.html"},
+  {id:"run3",name:"Run 3",cat:"platformer",url:"https://cdn.jsdelivr.net/gh/gn-math/assets@main/run3/index.html"},
+  {id:"geometry-dash",name:"Geometry Dash",cat:"rhythm",url:"https://cdn.jsdelivr.net/gh/gn-math/assets@main/geometry-dash/index.html"},
+  {id:"2048",name:"2048",cat:"puzzle",url:"https://cdn.jsdelivr.net/gh/gn-math/assets@main/2048/index.html"},
+  {id:"cookie-clicker",name:"Cookie Clicker",cat:"idle",url:"https://cdn.jsdelivr.net/gh/gn-math/assets@main/cookie-clicker/index.html"},
+  {id:"flappy-bird",name:"Flappy Bird",cat:"arcade",url:"https://cdn.jsdelivr.net/gh/gn-math/assets@main/flappy-bird/index.html"},
+  {id:"tetris",name:"Tetris",cat:"puzzle",url:"https://cdn.jsdelivr.net/gh/gn-math/assets@main/tetris/index.html"},
+  {id:"snake",name:"Snake",cat:"arcade",url:"https://cdn.jsdelivr.net/gh/gn-math/assets@main/snake/index.html"},
+  {id:"pacman",name:"Pac-Man",cat:"arcade",url:"https://cdn.jsdelivr.net/gh/gn-math/assets@main/pacman/index.html"}
+];
+
+const grid = document.getElementById("grid");
+const q = document.getElementById("q");
+const catsEl = document.getElementById("cats");
+let activeCat = "";
+
+function render(list) {
+  grid.innerHTML = list.map(g => `
+    <div class="card" onclick="location.href='${g.url}'">
+      <div class="thumb">${g.name[0]}</div>
+      <div class="meta">
+        <div class="name">${g.name}</div>
+        <div class="cat">${g.cat}</div>
+      </div>
+    </div>`).join("");
+}
+
+function filter() {
+  const search = q.value.toLowerCase().trim();
+  let list = GAMES;
+  if (activeCat) list = list.filter(g => g.cat === activeCat);
+  if (search) list = list.filter(g => g.name.toLowerCase().includes(search) || g.id.includes(search));
+  render(list);
+  document.getElementById("sectionTitle").textContent =
+    search ? `Results for "${search}"` : activeCat || "Featured Zones";
+}
+
+const cats = [...new Set(GAMES.map(g => g.cat))].sort();
+catsEl.innerHTML = `<button class="active" data-cat="">All</button>` +
+  cats.map(c => `<button data-cat="${c}">${c}</button>`).join("");
+catsEl.querySelectorAll("button").forEach(b => {
+  b.onclick = () => {
+    catsEl.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    activeCat = b.dataset.cat;
+    filter();
+  };
+});
+q.addEventListener("input", filter);
+
+document.getElementById("goProxy").onclick = () => {
+  let u = document.getElementById("proxyUrl").value.trim();
+  if (!u) return;
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+  // point this at any public proxy endpoint you control, or a known bare/UV instance
+  location.href = "https://your-proxy-backend.example/proxy/" + encodeURIComponent(u);
+};
+document.getElementById("proxyUrl").addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("goProxy").click();
+});
+
+render(GAMES);
+</script>
+</body>
+</html>
