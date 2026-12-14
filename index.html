@@ -65,14 +65,14 @@ const catsEl = document.getElementById("cats");
 let activeCat = "";
 
 function render(list) {
-  grid.innerHTML = list.map(g => `
-    <div class="card" onclick="location.href='${g.url}'">
-      <div class="thumb">${g.name[0]}</div>
-      <div class="meta">
-        <div class="name">${g.name}</div>
-        <div class="cat">${g.cat}</div>
-      </div>
-    </div>`).join("");
+  grid.innerHTML = list.map(g => {
+    return '<div class="card" onclick="location.href=\'' + g.url + '\'">' +
+      '<div class="thumb">' + g.name[0] + '</div>' +
+      '<div class="meta">' +
+        '<div class="name">' + g.name + '</div>' +
+        '<div class="cat">' + g.cat + '</div>' +
+      '</div></div>';
+  }).join("");
 }
 
 function filter() {
@@ -82,12 +82,12 @@ function filter() {
   if (search) list = list.filter(g => g.name.toLowerCase().includes(search) || g.id.includes(search));
   render(list);
   document.getElementById("sectionTitle").textContent =
-    search ? `Results for "${search}"` : activeCat || "Featured Zones";
+    search ? 'Results for "' + search + '"' : (activeCat || "Featured Zones");
 }
 
 const cats = [...new Set(GAMES.map(g => g.cat))].sort();
-catsEl.innerHTML = `<button class="active" data-cat="">All</button>` +
-  cats.map(c => `<button data-cat="${c}">${c}</button>`).join("");
+catsEl.innerHTML = '<button class="active" data-cat="">All</button>' +
+  cats.map(c => '<button data-cat="' + c + '">' + c + '</button>').join("");
 catsEl.querySelectorAll("button").forEach(b => {
   b.onclick = () => {
     catsEl.querySelectorAll("button").forEach(x => x.classList.remove("active"));
@@ -102,7 +102,6 @@ document.getElementById("goProxy").onclick = () => {
   let u = document.getElementById("proxyUrl").value.trim();
   if (!u) return;
   if (!/^https?:\/\//i.test(u)) u = "https://" + u;
-  // point this at any public proxy endpoint you control, or a known bare/UV instance
   location.href = "https://your-proxy-backend.example/proxy/" + encodeURIComponent(u);
 };
 document.getElementById("proxyUrl").addEventListener("keydown", e => {
